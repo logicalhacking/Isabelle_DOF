@@ -94,13 +94,17 @@ fun fig_content_modes (ctxt, toks) =
                       (toks)
         in (y, (ctxt, toks')) end
 
-fun get_session_dir ctxt path = 
-         Resources.check_session_dir ctxt 
-                                     (SOME (path))  
-                                     (Syntax.read_input ".")
-          handle ERROR s => (if String.isPrefix "Bad session root directory (missing ROOT or ROOTS): " s 
-                             then get_session_dir ctxt (Path.dir path)
-                             else error s)
+(* The directory of the session of a theory: the nearest directory above the theory that has a
+   subdirectory "document" or a ROOT (or ROOTS) file. The former is needed for sessions that are
+   defined with "in <dir>" in a ROOT file further up, which may have their own "document". *)
+fun get_session_dir ctxt path =
+  if File.is_dir (Path.append path (Path.explode "document")) then path
+  else
+    Resources.check_session_dir ctxt (SOME path) (Syntax.read_input ".")
+      handle ERROR s =>
+        if String.isPrefix "Bad session root directory (missing ROOT or ROOTS): " s
+        then get_session_dir ctxt (Path.dir path)
+        else error s
 
 fun get_document_dir ctxt =
       let val thy = Proof_Context.theory_of ctxt
