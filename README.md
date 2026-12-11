@@ -1,34 +1,41 @@
-# [Isabelle/DOF 2025 Add-Ons](https://git.logicalhacking.com/Isabelle_DOF/Isabelle_DOF)
+# [Isabelle/DOF 2026 Add-Ons](https://git.logicalhacking.com/Isabelle_DOF/Isabelle_DOF)
 
 Isabelle/DOF is a novel Document Ontology Framework on top of Isabelle.
 Isabelle/DOF allows for both conventional typesetting and formal development.
 
 This repository contains add-ons to the [Isabelle/DOF core
 package](https://www.isa-afp.org/entries/Isabelle_DOF.html) available in the [Archive of
-Formal Proofs (AFP)](https://www.isa-afp.org/). In particular, the following
+Formal Proofs (AFP)](https://www.isa-afp.org/) for Isabelle 2026. In particular, the following
 add-ons are provided:
 
 * Additional document ontologies and LaTeX templates (in the session `Isabelle_DOF-Ontologies`).
 * Additional examples using various Ontologies and LaTeX template.
 * A tool for creating new Isabelle/DOF projects (`isabelle dof_mkroot`).
 
-These add-ons are provided in the archive `Isabelle_DOF-add_ons-2025.tar.xz`.
+New in this release:
+
+* An ontology `Exercise` for exercise sheets and exams, with a document template.
+  One source is typeset for students, professors and examiners (see
+  `Isabelle_DOF-Ontologies/Exercise_Example`).
+* `Isabelle_DOF-Example-III`: a paper on an operational semantics of CSP, based on
+  the AFP entries `HOL-CSP_OpSem` and `HOL-CSP_Proc-Omata`.
+
+These add-ons are provided in the archive `Isabelle_DOF-add_ons-2026.tar.xz`.
 Additional, this entry contains a scaffold that allows for easily starting a new
 project with the version of Isabelle/DOF provided in the AFP (i.e., without the
 add ons installed). This scaffold is provided in the archive
-`Isabelle_DOF-Scaffold-2025`.
+`Isabelle_DOF-Scaffold-2026`.
 
 ## Pre-requisites
 
-Isabelle/DOF has two major prerequisites:
+Isabelle/DOF has three major prerequisites:
 
-* **Isabelle 2025:** Isabelle/DOF requires [Isabelle
-  2025](https://isabelle.in.tum.de/), which can be obtained from the Isabelle
-  homepage: <https://isabelle.in.tum.de/>.  
-* **AFP (for Isabelle 2025)**: Isabelle/DOF requires several entries from the
-  [Archive of Formal Proofs (AFP)](https://www.isa-afp.org/).  A direct link for 
-  downloading the latest version of the AFP for Isabelle 2024 is: 
-  <https://www.isa-afp.org/release/afp-2025-04-13.tar.gz>
+* **Isabelle 2026:** Isabelle/DOF requires [Isabelle
+  2026](https://isabelle.in.tum.de/), which can be obtained from the Isabelle
+  homepage: <https://isabelle.in.tum.de/>.
+* **AFP (for Isabelle 2026)**: Isabelle/DOF requires several entries from the
+  [Archive of Formal Proofs (AFP)](https://www.isa-afp.org/), which can be
+  downloaded from <https://www.isa-afp.org/download/>.
 * **LaTeX:** Isabelle/DOF requires a modern LaTeX installation, i.e., at least
   [TeX Live 2022](https://www.tug.org/texlive/) with all available updates
   applied.
@@ -37,15 +44,14 @@ Isabelle/DOF has two major prerequisites:
 
 ### Installation of Isabelle
 
-Please download Isabelle 2025 from the [Isabelle
-Website](http://isabelle.in.tum.de/website-Isabelle2025/index.html) and follow
+Please download Isabelle 2026 from the [Isabelle
+Website](https://isabelle.in.tum.de/) and follow
 the system specific instructions for its installation.
 
 ### Installation from the Archive of Formal Proofs (AFP)
 
 The core of Isabelle/DOF is available in the AFP. Hence, for using the
-Isabelle/DOF Add-Ons package, please install the 
-[AFP for Isabelle 2025](https://www.isa-afp.org/release/afp-2025-04-13.tar.gz)
+Isabelle/DOF Add-Ons package, please install the AFP for Isabelle 2026
 following the instructions given at <https://www.isa-afp.org/help.html>. 
 In the following, we assume that the AFP has been registered as Isabelle component.
 
@@ -56,28 +62,26 @@ Isabelle/DOF is provided as one AFP entry:
 
 ### Isabelle/DOF Add-Ons
 
-Unpack the archive `Isabelle_DOF-add_ons-2025.tar.xz` and change into the 
+Unpack the archive `Isabelle_DOF-add_ons-2026.tar.xz` and change into the 
 directory containing the content of the archive. In this directory, execute
 the following command to register these add-ons as Isabelle components:
 
 ```console
-foo@bar:Isabelle_DOF-add_ons-2025$ isabelle components -u . 
+foo@bar:Isabelle_DOF-add_ons-2026$ isabelle components -u . 
 ```
 
-for building the standard session of Isabelle/DOF, execute the following command:
+For building the sessions of the add-ons, execute the following command:
 
 ```console
-foo@bar:~$ isabelle build -D . -x Isabelle_DOF-Proofs -x HOL-Proofs
+foo@bar:Isabelle_DOF-add_ons-2026$ isabelle build -D .
 ```
 
-This will compile Isabelle/DOF and run the example suite.
+This will compile Isabelle/DOF and run the example suite. Building
+``Isabelle_DOF-Example-III`` takes some minutes, since it needs HOL-CSP.
 
-For building the session ``Isabelle_DOF-Proofs``, the timeout might need to be
-increased to avoid timeouts during building the dependencies:
-
-```console
-foo@bar:~$ isabelle build -d . -o 'timeout_scale=2' Isabelle_DOF-Proofs
-```
+The session ``Isabelle_DOF-Proofs`` (Isabelle/DOF with proof objects) is part of the
+archive, but it is not built: it depends on the AFP entry ``Metalogic_ProofChecker``,
+which does not build with Isabelle 2026.
 
 ## Usage
 
@@ -149,14 +153,15 @@ Usage: isabelle dof_mkroot [OPTIONS] [DIRECTORY]
 The Isabelle/DOF Add-Ons Archive is structured into several Isabelle sessions, each of which is stored
 in a subdirectory:
 
-* [Isabelle_DOF](./Isabelle_DOF/): This is the main session, providing the
-  Isabelle/DOF system. Furthermore, this session is currently under
-  consideration for a submission to the AFP.
 * [Isabelle_DOF-Example-I](./Isabelle_DOF-Example-I/):
   This session provides an example document written Isabelle/DOF. It only
   requires the core ontologies provided by the ``Isabelle_DOF`` session.
-  Furthermore, this session is currently under consideration for a submission to
-  the AFP.
+* [Isabelle_DOF-Example-II](./Isabelle_DOF-Example-II/): A second example of
+  an academic paper.
+* [Isabelle_DOF-Example-III](./Isabelle_DOF-Example-III/): A paper on an
+  operational semantics of CSP, which refers to the formal content of the AFP
+  entry HOL-CSP_OpSem. Its theory ``Local_Targets`` provides the commands
+  ``Theorem_in*`` and ``Definition_in*`` for use within locales.
 * [Isabelle_DOF-Ontologies](./Isabelle_DOF-Ontologies/): This session provided
   additional ontologies and document templates.
 * [Isabelle_DOF-Unit-Tests](./Isabelle_DOF-Unit-Tests/): This session includes
@@ -165,9 +170,11 @@ in a subdirectory:
 * [Isabelle_DOF-Examples-Extra](./Isabelle_DOF-Examples-Extra/): This directory
   contains additional example documents written using the Isabelle/DOF systems,
   each of which is defined in an own subdirectory.
+* [Isabelle_DOF-Examples-Templates](./Isabelle_DOF-Examples-Templates/): A small
+  document for each supported LaTeX template.
 * [Isabelle_DOF-Proofs](./Isabelle_DOF-Proofs/): This session provides the
   Isabelle/DOF systems with proof objects. This is required for the deep
-  ontology embedding.
+  ontology embedding. It is not built in this release (see above).
 
 ## Team
 
