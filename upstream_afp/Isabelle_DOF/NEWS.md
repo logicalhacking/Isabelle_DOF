@@ -6,9 +6,8 @@
 
 * Requires Isabelle 2026, the AFP for Isabelle 2026, and TeX Live 2022 or newer.
   See [README.md](README.md) for the installation steps.
-* The manuals are no longer built as part of the session `Isabelle_DOF`. They
-  are the separate sessions `Isabelle_DOF-RefMan` (reference manual) and
-  `Isabelle_DOF-UserMan` (user manual).
+* The document of the session `Isabelle_DOF` is now the new user manual. The
+  reference manual is the separate session `Isabelle_DOF-RefMan`.
 * Documents are previewed with the *Document* panel of Isabelle/jEdit.
 
 ### Major Changes

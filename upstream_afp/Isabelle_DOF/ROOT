@@ -1,15 +1,21 @@
 chapter AFP
 
+(* The document of the session Isabelle_DOF is the user manual (directory thys/userman).
+   Build it with the PDF in the directory "output" (from upstream_afp):
+
+     isabelle build -d . -o document=pdf -o document_output=output Isabelle_DOF
+*)
 session "Isabelle_DOF" (AFP) = "Functional-Automata" + 
-  options [timeout = 300]
+  options [document_build = dof, timeout = 300]
   sessions
     "Regular-Sets"
   directories 
     "thys"
+    "thys/userman"
     "ontologies"
     "ontologies/scholarly_paper"
     "ontologies/technical_report"
-  theories
+  theories [document = false]
     "ontologies/ontologies"
     "ontologies/technical_report/technical_report"
     "ontologies/scholarly_paper/scholarly_paper"
@@ -24,16 +30,34 @@ session "Isabelle_DOF" (AFP) = "Functional-Automata" +
     "thys/Isa_COL_Gridtbl"
     "thys/Isa_COL_Figs"
     "thys/Isa_COL"
+  theories
+    "thys/userman/C0_Introduction"
+    "thys/userman/C1_Installation"
+    "thys/userman/C2_TextElements"
+    "thys/userman/C3_DocStructuring"
+    "thys/userman/IsabelleDOFUserManual"
+  document_files (in "thys/userman/document")
+    "root.bib"
+    "preamble.tex"
+    "lstisadof-manual.sty"
+    "dof_session.tex"
+    "root.mst"
+    "subcaption.sty"
+    "figures/LatexLogo.png"
+    "figures/LatexLogoBlack.png"
+    "figures/GridTable-I.png"
   export_classpath
 
-(* The two manuals are separate sessions of this entry.
-   Build (from upstream_afp; the PDFs are in thys/refman/output and thys/userman/output):
-   isabelle build -d . -o document=pdf -o document_output=output Isabelle_DOF-RefMan Isabelle_DOF-UserMan *)
+(* For expert users: the reference manual of Isabelle/DOF (concepts, commands, the ontology
+   definition language and the implementation) is a session of its own. Generate it by (from
+   upstream_afp; with Isabelle_DOF from the AFP, omit "-d ."):
+
+     isabelle build -d . -o document=pdf -o document_output=output Isabelle_DOF-RefMan
+
+   The PDF is thys/refman/output/document.pdf. *)
 
 session "Isabelle_DOF-RefMan" (AFP) in "thys/refman" = "Isabelle_DOF" +
   description "The reference manual of Isabelle/DOF"
-  (* for a local build into the directory "output", use instead:
-     options [document = pdf, document_output = "output", document_build = dof, timeout = 300] *)
   options [document_build = dof, timeout = 300]
   theories
     "M_00_Frontmatter"
@@ -74,25 +98,3 @@ session "Isabelle_DOF-RefMan" (AFP) in "thys/refman" = "Isabelle_DOF" +
     "figures/doc-mod-term-aq.pdf"
     "figures/ThisPaperWithPreviewer.png"
     "figures/DockingDocumentPanel.png"
-
-session "Isabelle_DOF-UserMan" (AFP) in "thys/userman" = "Isabelle_DOF" +
-  description "The user manual of Isabelle/DOF"
-  (* for a local build into the directory "output", use instead:
-     options [document = pdf, document_output = "output", document_build = dof, timeout = 300] *)
-  options [document_build = dof, timeout = 300]
-  theories
-    "C0_Introduction"
-    "C1_Installation"
-    "C2_TextElements"
-    "C3_DocStructuring"
-    "IsabelleDOFUserManual"
-  document_files
-    "root.bib"
-    "preamble.tex"
-    "lstisadof-manual.sty" 
-    "dof_session.tex"
-    "root.mst"
-    "subcaption.sty"
-    "figures/LatexLogo.png"
-    "figures/LatexLogoBlack.png"
-    "figures/GridTable-I.png"

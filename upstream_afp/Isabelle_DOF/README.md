@@ -41,21 +41,24 @@ Isabelle installation. On macOS this is, for example,
 
 ## The Manuals
 
-The entry contains two manuals, each in a session of its own:
-
-| Session                | Content                              |
-|------------------------|--------------------------------------|
-| `Isabelle_DOF-UserMan` | User manual: how to write documents  |
-| `Isabelle_DOF-RefMan`  | Reference manual: concepts, commands and the ontology definition language |
-
-To generate them as PDF files:
+The **user manual**, which shows how to write documents, is the document of the
+session `Isabelle_DOF`; it is available on the AFP website. To generate it
+yourself:
 
 ```console
-isabelle build -o document=pdf -o document_output=output Isabelle_DOF-UserMan Isabelle_DOF-RefMan
+isabelle build -o document=pdf -o document_output=output Isabelle_DOF
 ```
 
-The results are `thys/userman/output/document.pdf` and
-`thys/refman/output/document.pdf` in the directory of this entry.
+The result is `output/document.pdf` in the directory of this entry.
+
+For expert users, there is also the **reference manual** (concepts, commands, the
+ontology definition language and the implementation), a session of its own:
+
+```console
+isabelle build -o document=pdf -o document_output=output Isabelle_DOF-RefMan
+```
+
+The result is `thys/refman/output/document.pdf`.
 
 ## A First Document
 
