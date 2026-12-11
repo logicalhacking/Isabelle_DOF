@@ -164,11 +164,20 @@ maintained as a tarball on Zenodo.
 
 ### Isabelle/DOF 2026
 
-The release for Isabelle 2026 is marked by the git tag `Isabelle_DOF_2026`. The 
-tag `Isabelle_DOF2026RC2` marks the last release candidate, the tags `Isabelle_DOF_RC0` and
-`Isabelle_DOF_RC1` mark earlier release candidates, and the tag `Isabelle2026` marks the 
-preparation for Isabelle 2026. The release was checked with Isabelle 2026 and the 2026 version 
-of the AFP. It comprises, among others, the following changes:
+There are two lines of Isabelle/DOF for Isabelle 2026:
+
+| Branch or tag                      | Content |
+|------------------------------------|---------|
+| branch `Isabelle_DOF2026-afp`      | Isabelle/DOF as it is in the official AFP for Isabelle 2026 |
+| branch and tag `Isabelle_DOF-Zenodo-2026` | the add-ons (released on Zenodo) that work with this official version |
+| branch `main`                      | the development version, which is to be submitted to the development version of the AFP |
+| tag `Isabelle_DOF_2026-dev`        | the state of `main` to be synchronised with the development version of the AFP |
+
+The tags `Isabelle_DOF_2026-devRC0` to `Isabelle_DOF_2026-devRC2` mark earlier release candidates
+of the development version, and the tag `Isabelle2026` marks the preparation for Isabelle 2026.
+
+The development version was checked with Isabelle 2026 and the 2026 version of the AFP. Compared
+with the official version, it comprises, among others, the following changes:
 
 * **Faster checking:** the core is split into several theories that are loaded
   in parallel, and the invariants of document instances are checked in parallel
