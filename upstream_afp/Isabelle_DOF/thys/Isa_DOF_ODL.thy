@@ -201,7 +201,7 @@ val _ =
 
 
 
-val clean_mixfix_sub = translate_string
+val clean_mixfix_sub = (fn f => String.translate (f o String.str))
   (fn "\<^sub>_" => "_"
     | "\<^sub>'" => "'"
     | c =>  c);

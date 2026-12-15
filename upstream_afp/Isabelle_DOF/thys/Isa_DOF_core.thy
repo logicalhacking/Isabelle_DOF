@@ -867,7 +867,7 @@ val check_closing_ml_invs =
 val output_name = Symbol.explode
                   #> map (fn s => if equal s Symbol.sub then "SUB" else s)
                   #> implode
-                  #> translate_string (fn "." => "DOT" | s => s)
+                  #> (fn f => String.translate (f o String.str)) (fn "." => "DOT" | s => s)
                   #> Latex.output_name
 
 val ISA_prefix = "Isabelle_DOF_"

@@ -110,7 +110,7 @@ fun lex_line (syms: Symbol_Pos.T list) : gcell list =
       then let val name = String.substring (s, 3, size s - 4)
            in map_index (fn (i, c) => {sym = c, pos = p, bold = false,
                                        orig = if i = 0 then [sym] else []})
-                        (raw_explode name) end
+                        ((map String.str o String.explode) name) end
       else [plain sym]
     (* the bold symbol (without argument) is a bold vertical bar of logical length one *)
     fun bar (bs as (_, p)) = {sym = "|", pos = p, bold = true, orig = [bs]}

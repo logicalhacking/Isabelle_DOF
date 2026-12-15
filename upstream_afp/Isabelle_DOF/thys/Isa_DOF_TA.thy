@@ -298,7 +298,7 @@ fun ML_isa_elaborate_generic (_:theory) isa_name ty term_option _ =
     | SOME term => Const (isa_name, ty) $ term
 
 (* Convert some excluded mixfix symbols that can appear in an inner syntax name. *)
-val clean_mixfix = translate_string
+val clean_mixfix = (fn f => String.translate (f o String.str))
   (fn "_" => "'_"
     | "'" => "''"
     | c => c);
