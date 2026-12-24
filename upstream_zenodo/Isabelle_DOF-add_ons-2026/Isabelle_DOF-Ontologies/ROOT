@@ -1,0 +1,36 @@
+session "Isabelle_DOF-Ontologies" = "Isabelle_DOF" + 
+  options  [document = pdf, document_output = "output", document_build = dof]
+  directories
+    "CC_v3_1_R5"
+    "Conceptual"
+    "small_math"
+    "CENELEC_50128"
+    "Exercise"
+  theories
+    "document_setup"
+    "document_templates"
+    "CC_v3_1_R5/CC_v3_1_R5"
+    "CC_v3_1_R5/CC_terminology"  
+    "Conceptual/Conceptual"
+    "small_math/small_math"
+    "CENELEC_50128/CENELEC_50128"
+    "CENELEC_50128/CENELEC_50128_Documentation"
+    "Exercise/Exercise"
+  document_files
+    "root.bib"
+    "lstisadof-manual.sty"
+    "preamble.tex"
+    "figures/antiquotations-PIDE.png"
+    "figures/srac-as-es-application.png"
+    "figures/srac-definition.png"
+
+(* An example of the ontology Exercise: one exercise sheet, typeset in three variants (see the
+   option document_variants) for students, professors and examiners.
+   Build: isabelle build -D Isabelle_DOF-Ontologies   (the PDFs are in Exercise_Example/output) *)
+session "Isabelle_DOF-Exercise-Example" in "Exercise_Example" = "Isabelle_DOF-Ontologies" + 
+  options  [document = pdf, document_output = "output", document_build = dof,
+            document_variants = "student=+dofstudent:professor=+dofprofessor:examiner=+dofexaminer"]
+  theories
+    "Exercise_Sheet"
+  document_files
+    "preamble.tex"
