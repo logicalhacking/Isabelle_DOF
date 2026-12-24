@@ -1,4 +1,4 @@
-session "2024-itp-csp" = "HOL-CSP_OpSem" +
+session "Isabelle_DOF-Example-III" = "HOL-CSP_OpSem" +
   options [document = pdf, document_output = "output",document_comment_latex, document_build=dof,
            show_question_marks=false]
   sessions Isabelle_DOF "Isabelle_DOF-Ontologies" "HOL-CSP_Proc-Omata"
